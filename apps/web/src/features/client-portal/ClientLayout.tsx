@@ -111,8 +111,12 @@ export function ClientLayout() {
             hay forma de saber sobre qué empresa se opera sin abrirlo. Quien atiende dos locales
             puede creer que está en el otro, y eso no se nota hasta que algo ya quedó guardado en
             la empresa equivocada. Con una sola empresa no aparece: no habría nada que elegir.
+
+            Aparece sólo cuando el del menú lateral no se ve —en el teléfono o con el menú
+            contraído—, con las mismas `esMovil` y `menuCompacto` que deciden aquel: así siempre
+            hay uno a la vista, y nunca los dos.
           */}
-          {empresaActiva.varias
+          {empresaActiva.varias && (esMovil || menuCompacto)
             ? <label className="workspace-empresa">
                 <span>Trabajando en</span>
                 <select

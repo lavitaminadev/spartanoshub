@@ -126,7 +126,7 @@ export function AvailabilityCalendarPage() {
     </div>
 
     <div className="availability-toolbar">
-      {!clientMode && <select className="input" aria-label="Selecciona una empresa" value={clientId} onChange={(event) => { setClientId(event.target.value); setFormId(''); }}>
+      {!clientMode && <select className="input" aria-label="Selecciona una empresa" value={clientId} onChange={(event) => { setClientId(event.target.value); setFormId(''); empresaActiva.elegir(event.target.value); }}>
         <option value="">Selecciona una empresa</option>
         {clients.map((client: Client) => <option key={client.id} value={client.id}>{client.name}</option>)}
       </select>}
@@ -143,7 +143,7 @@ export function AvailabilityCalendarPage() {
     </div>
 
     {!clientId ? (
-      <EmptyState icon="calendar" title="Elige una empresa" description="Después puedes elegir una de sus reservas para no mezclar su ocupación con las demás." />
+      <EmptyState icon="calendar" title="Elige una empresa" description="Después puedes elegir una de sus páginas de reserva para no mezclar su ocupación con las demás." />
     ) : isLoading ? (
       <LoadingSpinner text="Calculando ocupación..." />
     ) : error ? (

@@ -256,12 +256,14 @@ export function AgendaPage() {
     {activeForm && <AjustesDelDia abierto={ajustesAbiertos} onCerrar={() => setAjustesAbiertos(false)} local={activeForm} base={clientMode ? '/portal/reservations' : '/reservations'} />}
 
     <div className="agenda-controls">
-      {!clientMode && <select className="input" aria-label="Empresa" value={clientId} onChange={(event) => { setClientId(event.target.value); setFormId(''); }}>
+      {!clientMode && <select className="input" aria-label="Empresa" value={clientId} onChange={(event) => { setClientId(event.target.value); setFormId(''); empresaActiva.elegir(event.target.value); }}>
         <option value="">Selecciona una empresa</option>
         {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
       </select>}
       <select className="input" aria-label="Página de reserva" value={effectiveFormId} disabled={!clientId || forms.length === 0} onChange={(event) => setFormId(event.target.value)}>
-        {forms.length === 0
+        {!clientId
+          ? <option value="">Primero elige una empresa</option>
+          : forms.length === 0
           ? <option value="">Sin páginas de reserva configuradas</option>
           : <>{!activeForm && <option value="">Elige una página de reserva</option>}{forms.map((form) => <option key={form.id} value={form.id}>{form.name}</option>)}</>}
       </select>
@@ -280,7 +282,11 @@ export function AgendaPage() {
     {!clientId
       ? <EmptyState icon="calendar" title="Elige una empresa" description="Selecciona una empresa y su página de reserva para ver la agenda del día." />
       : forms.length === 0 && !loadingForms
-        ? <EmptyState icon="calendar" title="Sin páginas de reserva configuradas" description="Activa Reservas para una empresa antes de abrir la agenda." />
+        // Cada uno lee lo que puede hacer: el equipo crea las páginas; el restaurante no puede
+        // (el servidor no admite su cargo en `POST /reservations/forms`), así que se le dice quién.
+        ? clientMode
+          ? <EmptyState icon="calendar" title="Todavía no tienes páginas de reserva" description="Las crea el equipo de Espartanos. Cuando publiquen la primera, aquí verás la agenda del día." />
+          : <EmptyState icon="calendar" title="Esta empresa todavía no tiene páginas de reserva" description="Crea la primera en la pestaña Páginas de reserva para ver aquí la agenda del día." />
         : <>
           <div className="agenda-summary" aria-label="Resumen del día">
             <div className="agenda-summary-badge"><strong>{fetchingReservations ? '—' : summary.total}</strong><span>Reservas hoy</span></div>
