@@ -615,8 +615,12 @@ export function ReservationsPage({ clientView = false }: { clientView?: boolean 
         *
         * Con una sola empresa no se dibuja: un selector de una opción no es una elección, es un
         * control que ocupa lugar y sugiere que hay algo que decidir.
+        *
+        * En el portal tampoco: ahí la empresa se elige en el marco (menú lateral o cabecera), y
+        * `clientFilter` la sigue desde la empresa activa. Un segundo selector en la página repetía
+        * la misma elección.
         */}
-      {clients.length > 1 && (
+      {!clientView && clients.length > 1 && (
         <label className="reservation-scope-picker">
           <span>Empresa</span>
           <select
