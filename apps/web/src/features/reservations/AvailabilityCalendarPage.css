@@ -20,8 +20,12 @@
 .availability-month-nav strong {
   min-width: 160px;
   text-align: center;
-  text-transform: capitalize;
   color: var(--txt);
+}
+
+/* Solo la primera letra: «Diciembre de 2026», con «de» en minúscula. */
+.availability-month-nav strong::first-letter {
+  text-transform: uppercase;
 }
 
 .availability-calendar {
