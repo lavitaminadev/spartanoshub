@@ -663,10 +663,10 @@ export function ReservationsPage({ clientView = false }: { clientView?: boolean 
           </>
         ) : (
           <>
-            <strong>Crea tu primera reserva para verla funcionando</strong>
-            <p>Es el enlace que compartes para que te reserven. Todo lo demás se cambia después.</p>
+            <strong>Crea la primera página de reserva de esta empresa</strong>
+            <p>Es el enlace que la empresa comparte para que sus comensales reserven. Todo lo demás se cambia después.</p>
             <div className="reservation-flow-actions">
-              <button className="btn btn-primary" onClick={() => openCreateFlow('appointment')}>Crear la primera reserva</button>
+              <button className="btn btn-primary" onClick={() => openCreateFlow('appointment')}>Crear la primera página de reserva</button>
               {ofreceEncuestas && <Link className="btn btn-outline" to="/surveys">Ir a Encuestas</Link>}
             </div>
           </>
