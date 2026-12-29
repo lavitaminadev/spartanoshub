@@ -13,6 +13,7 @@
     "build:web": "npm run build:shared && cd apps/web && npm run build",
     "build:cpanel": "npm run check:reservations-text && npm run build:shared && cd apps/api && npm run build && cd ../web && npm run build",
     "check:reservations-text": "node scripts/quality/check-reservations-text.cjs",
+    "check:colores": "node scripts/quality/check-colores.cjs",
     "check:production-env": "node -e \"require('./apps/api/dist/config/load-environment'); require('./apps/api/dist/config/environment').validateEnvironment(); console.log('Production environment valid')\"",
     "start:api": "cd apps/api && npm run start:prod",
     "start:passenger": "node app.js",
