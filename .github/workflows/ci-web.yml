@@ -1,0 +1,39 @@
+name: CI Web
+
+on:
+  push:
+    branches: [main, 'frontend/**']
+    paths:
+      - 'apps/web/**'
+      - '!apps/web/dist/**'
+      - 'packages/shared/**'
+      - 'scripts/quality/check-reservations-text.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ci-web.yml'
+  pull_request:
+    paths:
+      - 'apps/web/**'
+      - '!apps/web/dist/**'
+      - 'packages/shared/**'
+      - 'scripts/quality/check-reservations-text.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ci-web.yml'
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22.22.3
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+      - run: npm run build:shared
+      - run: npm run lint:web
+      - run: npm run check:reservations-text
+      - run: npx tsc -b apps/web
+      - run: npm run test:web
